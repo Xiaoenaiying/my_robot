@@ -1,0 +1,36 @@
+# This config file is used by ros2_control
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    griep_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+griep_controller:
+  ros__parameters:
+    joints:
+      - tool_motor_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+arm_controller:
+  ros__parameters:
+    joints:
+      - arm_link_0_joint
+      - arm_link_1_joint
+      - arm_link_2_joint
+      - arm_link_3_joint
+      - arm_link_4_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position

@@ -1,0 +1,2837 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="generated_robot">
+  <joint name="arm_link_0_joint" type="revolute">
+    <origin xyz="0.00025026299 0 0.026272396" rpy="3.1415927 0 0" />
+    <parent link="arm_base_link" />
+    <child link="arm_link_0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="5" />
+  </joint>
+  <joint name="arm_link_1_joint" type="revolute">
+    <origin xyz="0.01 0.0257 -0.0181" rpy="1.5707963 0 0" />
+    <parent link="arm_link_0" />
+    <child link="arm_link_1" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.90757121" upper="2.1816616" effort="10" velocity="5" />
+  </joint>
+  <joint name="arm_link_2_joint" type="revolute">
+    <origin xyz="-0.062110681 -0.083416038 0.045800009" rpy="-3.1413318 0.00020005198 5.2180198e-08" />
+    <parent link="arm_link_1" />
+    <child link="arm_link_2" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.087266463" upper="2.8797933" effort="10" velocity="5" />
+  </joint>
+  <joint name="arm_link_3_joint" type="revolute">
+    <origin xyz="0.053785494 0.069464498 0.001566316" rpy="-0.00026083319 0.00020005199 0" />
+    <parent link="arm_link_2" />
+    <child link="arm_link_3" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.52359878" upper="2.443461" effort="10" velocity="5" />
+  </joint>
+  <joint name="arm_link_4_joint" type="revolute">
+    <origin xyz="0.064416342 -0.00041208596 0.022639626" rpy="3.1415927 1.5666048 -3.1343269" />
+    <parent link="arm_link_3" />
+    <child link="arm_link_4" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.6981317" upper="1.7453293" effort="10" velocity="5" />
+  </joint>
+  
+  
+  <!-- 电机轴（用户实测 joint0：-15~45）。减速比 2.4:1，0.41666667 = 1/2.4；若实测减速比不同改 multiplier 即可 -->
+  <joint name="tool_motor_joint" type="revolute"><origin xyz="-0.009397113859 0.01173720864 0.02699999978" rpy="1.571308781 -1.570789 2.618713218" /><parent link="arm_link_4" /><child link="tool_motor" /><axis xyz="0 0 -1" /><dynamics damping="0" friction="0" /><limit lower="-0.26179939" upper="0.78539816" effort="10" velocity="5" /></joint>
+  <!-- 齿轮手指板（主动侧）。物理转角 = 电机/2.4，故限位为 -6.25~+18.75 -->
+  <joint name="tool_link_0_joint" type="revolute">
+    <origin xyz="-0.009397113859 0.01173720864 0.02699999978" rpy="1.571308781 -1.570789 2.618713218" />
+    <parent link="arm_link_4" />
+    <child link="tool_link_0" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.10908308" upper="0.32724923" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="0.41666667" offset="0" /></joint>
+  <joint name="finger_tip_L_joint" type="revolute">
+    <origin xyz="0.022271224 -0.018573976 -0.002750081" rpy="7.5813666e-10 4.357515e-10 0" />
+    <parent link="tool_link_0" />
+    <child link="finger_tip_L" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.087266463" upper="0.34906585" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="0.41666667" offset="0.021816616" />
+  </joint>
+  
+  
+  <!-- 从动手指板，齿轮 1:1 反向啮合，物理限位 -18.75~+6.25 -->
+  <joint name="tool_link_1_joint" type="revolute">
+    <origin xyz="0.014993517 -0.0020163213 0.027" rpy="1.5713327 -1.570789 2.6186893" />
+    <parent link="arm_link_4" />
+    <child link="tool_link_1" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.32724923" upper="0.10908308" effort="10" velocity="5" />
+  <mimic joint="tool_motor_joint" multiplier="-0.41666667" offset="0" /></joint>
+  <joint name="finger_tip_R_joint" type="revolute">
+    <origin xyz="0.024034952 0.012864079 -3.0363353e-05" rpy="4.1563519e-10 -1.0138254e-10 0" />
+    <parent link="tool_link_1" />
+    <child link="finger_tip_R" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.34906585" upper="0.087266463" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="-0.41666667" offset="-0.021816616" />
+  </joint>
+  <joint name="tool_tcp_joint" type="fixed">
+    <origin xyz="0.0004167659822 0.002919484223 0.095652136" rpy="0 0 0" />
+    <parent link="arm_link_4" />
+    <child link="tool_tcp" />
+  </joint>
+<joint name="coupler_L1_joint" type="revolute"><origin xyz="-0.0007674680348 0.008788242959 0.04603155008" rpy="1.571308781 -1.570789 2.618713218" /><parent link="arm_link_4" /><child link="coupler_L1" /><axis xyz="0 0 1" /><limit lower="-0.34742815" upper="0.13783671" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="-0.42519662" offset="0.00652049" /></joint><joint name="coupler_L2_joint" type="revolute"><origin xyz="-0.005234155861 0.001015314822 0.04603546882" rpy="1.571308781 -1.570789 2.618713218" /><parent link="arm_link_4" /><child link="coupler_L2" /><axis xyz="0 0 1" /><limit lower="-0.34735148" upper="0.13780410" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="-0.42509227" offset="0.00651521" /></joint><joint name="coupler_R1_joint" type="revolute"><origin xyz="0.007977092303 0.003753917788 0.04603616247" rpy="1.5713327 -1.570789 2.6186893" /><parent link="arm_link_4" /><child link="coupler_R1" /><axis xyz="0 0 1" /><limit lower="-0.13247482" upper="0.31905779" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="0.39298470" offset="-0.00959167" /></joint><joint name="coupler_R2_joint" type="revolute"><origin xyz="0.003486836359 -0.00404592862 0.04603130385" rpy="1.5713327 -1.570789 2.6186893" /><parent link="arm_link_4" /><child link="coupler_R2" /><axis xyz="0 0 1" /><limit lower="-0.13246914" upper="0.31904602" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="0.39296803" offset="-0.00959035" /></joint><link name="arm_base_link">
+    <inertial>
+      <origin xyz="-0.0043700317 8.7149801e-07 0.0022098592" rpy="0 0 0" />
+      <mass value="0.074426405" />
+      <inertia ixx="6.2061336e-05" iyy="6.8385076e-05" izz="0.00010013739" ixy="-1.3298323e-08" ixz="-3.4104121e-06" iyz="2.400771e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/package://bbot_robot_arm/description/meshes/part_030_solid_030.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_026_solid_026.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_023_solid_023.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_027_solid_027.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_029_solid_029.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_025_solid_025.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_022_solid_022.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_028_solid_028.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_040_solid_040.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_019_solid_019.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_021_solid_021.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_034_solid_034.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_035_solid_035.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_032_solid_032.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_037_solid_037.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_036_solid_036.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_020_solid_020.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_033_solid_033.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_249_surface_shell_249.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_250_surface_shell_250.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_038_solid_038.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_039_solid_039.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_031_solid_031.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_024_solid_024.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_030_solid_030.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_026_solid_026.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_023_solid_023.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_027_solid_027.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_029_solid_029.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_025_solid_025.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_022_solid_022.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_028_solid_028.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_040_solid_040.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_019_solid_019.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_021_solid_021.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_034_solid_034.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_035_solid_035.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_032_solid_032.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_037_solid_037.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_036_solid_036.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_020_solid_020.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_033_solid_033.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_249_surface_shell_249.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_250_surface_shell_250.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_038_solid_038.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_039_solid_039.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_031_solid_031.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_024_solid_024.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_link_0">
+    <inertial>
+      <origin xyz="0.00013178964 -0.0010087538 -0.0045933716" rpy="0 0 0" />
+      <mass value="0.079265309" />
+      <inertia ixx="4.5912641e-05" iyy="4.5843687e-05" izz="6.8377114e-05" ixy="-9.8168528e-08" ixz="-1.0994359e-07" iyz="-1.0360485e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_041_solid_041.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_054_solid_054.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_066_solid_066.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_067_solid_067.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_057_solid_057.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_065_solid_065.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_055_solid_055.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_058_solid_058.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_059_solid_059.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_061_solid_061.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_063_solid_063.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_062_solid_062.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_060_solid_060.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_064_solid_064.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_056_solid_056.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_053_solid_053.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_051_solid_051.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_052_solid_052.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_042_solid_042.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_013_solid_013.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_016_solid_016.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_014_solid_014.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_015_solid_015.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_011_solid_011.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_010_solid_010.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_012_solid_012.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_046_solid_046.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_043_solid_043.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_044_solid_044.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_006_solid_006.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_005_solid_005.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_045_solid_045.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_007_solid_007.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_008_solid_008.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_041_solid_041.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_054_solid_054.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_066_solid_066.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_067_solid_067.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_057_solid_057.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_065_solid_065.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_055_solid_055.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_058_solid_058.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_059_solid_059.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_061_solid_061.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_063_solid_063.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_062_solid_062.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_060_solid_060.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_064_solid_064.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_056_solid_056.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_053_solid_053.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_051_solid_051.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_052_solid_052.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_042_solid_042.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_013_solid_013.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_016_solid_016.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_014_solid_014.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_015_solid_015.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_011_solid_011.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_010_solid_010.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_012_solid_012.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_046_solid_046.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_043_solid_043.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_044_solid_044.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_006_solid_006.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_005_solid_005.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_045_solid_045.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_007_solid_007.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.053131652 0.0026721191 0.077522592" rpy="-3.1415927 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_008_solid_008.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_link_1">
+    <inertial>
+      <origin xyz="-0.031103808 -0.041773449 0.026476075" rpy="0 0 0" />
+      <mass value="0.025023348" />
+      <inertia ixx="3.4443026e-05" iyy="2.6103651e-05" izz="3.1420345e-05" ixy="-1.3934752e-05" ixz="-4.2976174e-08" iyz="-5.7737234e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_135_solid_135.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_136_solid_136.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_126_solid_126.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_137_solid_137.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_128_solid_128.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_138_solid_138.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_143_solid_143.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_146_solid_146.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_144_solid_144.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_145_solid_145.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_125_solid_125.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_122_solid_122.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_129_solid_129.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_120_solid_120.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_123_solid_123.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_121_solid_121.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_119_solid_119.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_117_solid_117.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_118_solid_118.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_124_solid_124.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_133_solid_133.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_132_solid_132.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_131_solid_131.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_134_solid_134.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_141_solid_141.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_142_solid_142.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_115_solid_115.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_139_solid_139.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_140_solid_140.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_130_solid_130.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_113_solid_113.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_116_solid_116.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_114_solid_114.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_135_solid_135.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_136_solid_136.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_126_solid_126.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_137_solid_137.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_128_solid_128.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_138_solid_138.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_143_solid_143.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_146_solid_146.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_144_solid_144.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_145_solid_145.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_125_solid_125.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_122_solid_122.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_129_solid_129.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_120_solid_120.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_123_solid_123.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_121_solid_121.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_119_solid_119.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_117_solid_117.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_118_solid_118.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_124_solid_124.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_133_solid_133.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_132_solid_132.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_131_solid_131.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_134_solid_134.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_141_solid_141.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_142_solid_142.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_115_solid_115.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_139_solid_139.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_140_solid_140.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_130_solid_130.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_113_solid_113.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_116_solid_116.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.043131652 0.095622592 0.023027881" rpy="1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_114_solid_114.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_link_2">
+    <inertial>
+      <origin xyz="0.014514181 0.018914679 0.018051748" rpy="0 0 0" />
+      <mass value="0.045062292" />
+      <inertia ixx="3.0841193e-05" iyy="2.3275102e-05" izz="3.2543881e-05" ixy="-1.3993145e-05" ixz="1.4547752e-07" iyz="1.980281e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_092_solid_092.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_099_solid_099.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_106_solid_106.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_107_solid_107.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_108_solid_108.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_112_solid_112.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_110_solid_110.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_109_solid_109.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_088_solid_088.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_091_solid_091.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_094_solid_094.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_096_solid_096.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_095_solid_095.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_098_solid_098.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_093_solid_093.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_100_solid_100.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_077_solid_077.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_072_solid_072.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_080_solid_080.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_076_solid_076.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_078_solid_078.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_075_solid_075.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_079_solid_079.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_073_solid_073.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_074_solid_074.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_111_solid_111.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_083_solid_083.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_082_solid_082.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_084_solid_084.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_081_solid_081.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_070_solid_070.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_085_solid_085.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_086_solid_086.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_071_solid_071.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_069_solid_069.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_092_solid_092.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_099_solid_099.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_106_solid_106.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_107_solid_107.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_108_solid_108.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_112_solid_112.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_110_solid_110.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_109_solid_109.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_088_solid_088.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_091_solid_091.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_094_solid_094.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_096_solid_096.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_095_solid_095.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_098_solid_098.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_093_solid_093.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_100_solid_100.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_077_solid_077.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_072_solid_072.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_080_solid_080.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_076_solid_076.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_078_solid_078.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_075_solid_075.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_079_solid_079.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_073_solid_073.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_074_solid_074.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_111_solid_111.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_083_solid_083.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_082_solid_082.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_084_solid_084.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_081_solid_081.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_070_solid_070.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_085_solid_085.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_086_solid_086.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_071_solid_071.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1052469 -0.17903268 0.022797773" rpy="-1.5710572 0.00020005199 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_069_solid_069.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_link_3">
+    <inertial>
+      <origin xyz="0.018737671 -0.0090383328 0.02243276" rpy="0 0 0" />
+      <mass value="0.042303638" />
+      <inertia ixx="1.4947442e-05" iyy="2.2348665e-05" izz="2.721241e-05" ixy="2.4583418e-07" ixz="-1.1098393e-06" iyz="1.8345756e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_157_solid_157.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_164_solid_164.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_165_solid_165.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_169_solid_169.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_188_solid_188.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_087_solid_087.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_185_solid_185.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_187_solid_187.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_168_solid_168.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_181_solid_181.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_166_solid_166.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_167_solid_167.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_186_solid_186.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_160_solid_160.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_161_solid_161.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_183_solid_183.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_162_solid_162.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_163_solid_163.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_158_solid_158.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_159_solid_159.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_175_solid_175.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_148_solid_148.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_174_solid_174.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_176_solid_176.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_178_solid_178.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_170_solid_170.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_171_solid_171.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_173_solid_173.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_172_solid_172.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_155_solid_155.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_152_solid_152.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_151_solid_151.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_156_solid_156.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_147_solid_147.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_150_solid_150.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_154_solid_154.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_153_solid_153.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_149_solid_149.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_177_solid_177.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_179_solid_179.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_157_solid_157.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_164_solid_164.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_165_solid_165.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_169_solid_169.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_188_solid_188.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_087_solid_087.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_185_solid_185.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_187_solid_187.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_168_solid_168.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_181_solid_181.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_166_solid_166.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_167_solid_167.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_186_solid_186.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_160_solid_160.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_161_solid_161.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_183_solid_183.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_162_solid_162.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_163_solid_163.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_158_solid_158.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_159_solid_159.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_175_solid_175.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_148_solid_148.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_174_solid_174.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_176_solid_176.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_178_solid_178.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_170_solid_170.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_171_solid_171.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_173_solid_173.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_172_solid_172.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_155_solid_155.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_152_solid_152.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_151_solid_151.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_156_solid_156.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_147_solid_147.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_150_solid_150.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_154_solid_154.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_153_solid_153.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_149_solid_149.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_177_solid_177.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.051457154 -0.24850271 0.021176934" rpy="-1.5707963 0 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_179_solid_179.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_link_4">
+    <inertial>
+      <origin xyz="-0.0089196685 -0.0092635826 0.02441722" rpy="0 0 0" />
+      <mass value="0.023189716" />
+      <inertia ixx="7.2441567e-06" iyy="7.9083623e-06" izz="9.5197519e-06" ixy="-1.6019073e-07" ixz="5.9503669e-07" iyz="6.1448588e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_191_solid_191.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_229_solid_229.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_213_solid_213.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_214_solid_214.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_215_solid_215.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_194_solid_194.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_218_solid_218.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_219_solid_219.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_210_solid_210.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_209_solid_209.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_243_solid_243.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_242_solid_242.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_200_solid_200.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_199_solid_199.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_192_solid_192.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_193_solid_193.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_241_solid_241.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_246_solid_246.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_244_solid_244.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_247_solid_247.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_245_solid_245.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_198_solid_198.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_197_solid_197.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_230_solid_230.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_211_solid_211.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_212_solid_212.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_221_solid_221.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_220_solid_220.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_191_solid_191.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_229_solid_229.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_213_solid_213.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_214_solid_214.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_215_solid_215.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_194_solid_194.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_218_solid_218.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_219_solid_219.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_210_solid_210.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_209_solid_209.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_243_solid_243.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_242_solid_242.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_200_solid_200.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_199_solid_199.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_192_solid_192.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_193_solid_193.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_241_solid_241.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_246_solid_246.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_244_solid_244.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_247_solid_247.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_245_solid_245.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_198_solid_198.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_197_solid_197.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_230_solid_230.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_211_solid_211.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_212_solid_212.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_221_solid_221.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0015245516 -0.24798992 -0.014755146" rpy="0.52325449 -1.5624082 -2.0940356" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_220_solid_220.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  <visual><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_222_solid_222.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_222_solid_222.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_228_solid_228.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_228_solid_228.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_203_solid_203.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_203_solid_203.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_226_solid_226.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_226_solid_226.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_227_solid_227.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_227_solid_227.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_204_solid_204.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_204_solid_204.stl" scale="0.001 0.001 0.001" /></geometry></collision></link>
+  <link name="tool_motor"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="1e-6" /><inertia ixx="1e-9" iyy="1e-9" izz="1e-9" ixy="0" ixz="0" iyz="0" /></inertial></link><link name="tool_link_0">
+    <inertial>
+      <origin xyz="0.0036820613 -0.0024578253 0.0010470795" rpy="0 0 0" />
+      <mass value="0.0034769203" />
+      <inertia ixx="2.6169444e-07" iyy="2.9754896e-07" izz="5.3859609e-07" ixy="1.6406841e-07" ixz="-8.9979233e-09" iyz="6.00617e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_196_solid_196.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_231_solid_231.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_216_solid_216.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_195_solid_195.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_217_solid_217.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_196_solid_196.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_231_solid_231.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_216_solid_216.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_195_solid_195.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.041756164 0.13905127 -0.2196409" rpy="0.52238225 0.008388105 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_217_solid_217.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="finger_tip_L">
+    <inertial>
+      <origin xyz="0.018807524 -0.0022012419 -0.011259667" rpy="0 0 0" />
+      <mass value="0.0076319772" />
+      <inertia ixx="6.462834e-06" iyy="8.3959688e-06" izz="4.9284281e-06" ixy="1.0040329e-06" ixz="-2.1494154e-06" iyz="2.3976053e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_232_solid_232.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_260_surface_shell_260.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_254_surface_shell_254.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_201_solid_201.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_256_surface_shell_256.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_253_surface_shell_253.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_255_surface_shell_255.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_233_solid_233.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_190_solid_190.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_223_solid_223.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_202_solid_202.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_232_solid_232.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_260_surface_shell_260.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_254_surface_shell_254.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_201_solid_201.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_256_surface_shell_256.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_253_surface_shell_253.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_255_surface_shell_255.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_233_solid_233.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_190_solid_190.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_223_solid_223.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_202_solid_202.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="tool_link_1">
+    <inertial>
+      <origin xyz="0.0048142666 0.0026281137 0.0012410841" rpy="0 0 0" />
+      <mass value="0.0027769617" />
+      <inertia ixx="2.0662608e-07" iyy="2.9554648e-07" izz="4.8153624e-07" ixy="-1.4653323e-07" ixz="-3.4627762e-09" iyz="-1.8905122e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.041755959 0.11105127 -0.21989082" rpy="0.52238225 0.0083881052 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_240_solid_240.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.041755959 0.11105127 -0.21989082" rpy="0.52238225 0.0083881052 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_225_solid_225.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.041755959 0.11105127 -0.21989082" rpy="0.52238225 0.0083881052 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_240_solid_240.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.041755959 0.11105127 -0.21989082" rpy="0.52238225 0.0083881052 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_225_solid_225.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="finger_tip_R">
+    <inertial>
+      <origin xyz="0.019319192 0.015564722 -0.0082859955" rpy="0 0 0" />
+      <mass value="0.0076418004" />
+      <inertia ixx="7.6018281e-06" iyy="8.3234769e-06" izz="5.99509e-06" ixy="1.4912698e-06" ixz="-2.1349733e-06" iyz="3.3381658e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_239_solid_239.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_238_solid_238.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_189_solid_189.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_207_solid_207.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_259_surface_shell_259.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_258_surface_shell_258.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_257_surface_shell_257.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_251_surface_shell_251.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_252_surface_shell_252.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_224_solid_224.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_205_solid_205.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_239_solid_239.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_238_solid_238.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_189_solid_189.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_207_solid_207.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_259_surface_shell_259.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_258_surface_shell_258.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_257_surface_shell_257.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_251_surface_shell_251.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_252_surface_shell_252.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_224_solid_224.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+      <geometry>
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_205_solid_205.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="tool_tcp" />
+  <link name="coupler_L1"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06078764873 0.1301009869 -0.2213908212" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_234_solid_234.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06078764873 0.1301009869 -0.2213908212" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_234_solid_234.stl" scale="0.001 0.001 0.001" /></geometry></collision></link><link name="coupler_L2"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06079156738 0.1300938308 -0.2124259085" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_235_solid_235.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06079156738 0.1300938308 -0.2124259085" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_235_solid_235.stl" scale="0.001 0.001 0.001" /></geometry></collision></link><link name="coupler_R1"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06079218712 0.1200108092 -0.2213908222" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_236_solid_236.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06079218712 0.1200108092 -0.2213908222" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_236_solid_236.stl" scale="0.001 0.001 0.001" /></geometry></collision></link><link name="coupler_R2"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06078732846 0.1200106479 -0.2123908221" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_237_solid_237.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06078732846 0.1200106479 -0.2123908221" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_237_solid_237.stl" scale="0.001 0.001 0.001" /></geometry></collision></link></robot>

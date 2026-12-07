@@ -1,0 +1,23 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: bbot_robot_arm
+    relative_path: description/robot.urdf.xacro
+  srdf:
+    relative_path: config/generated_robot.srdf
+  package_settings:
+    author_name: xiaoenaiying
+    author_email: 3484431577@qq.com
+    generated_timestamp: 1795850333
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position

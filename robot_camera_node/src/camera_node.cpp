@@ -20,7 +20,7 @@ struct CameraFrame{
 std::deque<CameraFrame>rgb_dq;//彩色相机队列
 std::deque<CameraFrame>depth_dq;//深度相机队列
 std::mutex g_mutex;//互斥锁变量
-const int MAX_Q=5;//队列长度,可以堆积的最大数量
+const int MAX_Q=3;//队列长度,可以堆积的最大数量
 
 int main(int argc,char** argv){
     rclcpp::init(argc,argv);
@@ -28,7 +28,7 @@ int main(int argc,char** argv){
     //注册参数，并添加默认值
     node->declare_parameter<std::string>("device_path","/dev/video4");
     node->declare_parameter<int>("width",640);
-    node->declare_parameter<int>("height",400);
+    node->declare_parameter<int>("height",360);
     node->declare_parameter<std::string>("format","V4L2_PIX_FMT_MJPEG");
     node->declare_parameter<int>("FPS",30);
     node->declare_parameter<std::string>("flip_mode","HORIZONTAL");
@@ -126,18 +126,15 @@ int main(int argc,char** argv){
     //创建相机内参发布者
     auto camera_info=node->create_publisher<sensor_msgs::msg::CameraInfo>("camera_info",3);
 
-    rclcpp::Rate loop_rate(Camera_conifg.FPS);
-    rclcpp::Rate depth_loop_rate(depth_conifg.FPS);
-
     //RGB相机线程
     std::thread colcor_camera([&](){
+    rclcpp::Rate colcor_loop_rate(Camera_conifg.FPS);
     while(rclcpp::ok()){
         cv::Mat frame;
         frame=robot_camera.camera_opencv_read(Camera_conifg.camera_width,Camera_conifg.camera_hight,
             Camera_conifg.camera_formats,Camera_conifg.flip_mode);
         if(frame.empty()){
             RCLCPP_WARN_THROTTLE(node->get_logger(),*node->get_clock(),1000,"读取到空帧");
-            loop_rate.sleep();
             continue;
         }
         //利用opencv将画面转成ROS2可以发送的格式
@@ -163,21 +160,23 @@ int main(int argc,char** argv){
             }
             rgb_dq.push_back(f);
         }
-            loop_rate.sleep();
+            colcor_loop_rate.sleep();
         }
     });
 
     //深度相机线程
     std::thread depth_camera([&](){
+    rclcpp::Rate depth_loop_rate(depth_conifg.FPS);
     while(rclcpp::ok()){
     cv::Mat frame;
     frame=robot_depth.camera_opencv_read(depth_conifg.camera_width,depth_conifg.camera_hight,
             depth_conifg.camera_formats,depth_conifg.flip_mode);
         if(frame.empty()){
             RCLCPP_WARN_THROTTLE(node->get_logger(),*node->get_clock(),1000,"读取到空帧");
-            loop_rate.sleep();
+            depth_loop_rate.sleep();
             continue;
         }
+        frame=frame(cv::Rect(0,20,640,360)).clone();//裁剪
         //利用opencv将画面转成ROS2可以发送的格式
         std::string ros2formats;
             ros2formats="16UC1";
@@ -190,12 +189,13 @@ int main(int argc,char** argv){
             }
             depth_dq.push_back(f);
         }
-            loop_rate.sleep();
+            depth_loop_rate.sleep();
         }
     });
 
     //发布消息线程
     std::thread pub_message([&](){
+    rclcpp::Rate loop_rate(30);
     while(rclcpp::ok()){
         bool camera_disappear=true;
         CameraFrame rgb,depth;
@@ -255,11 +255,13 @@ int main(int argc,char** argv){
                 info_msg.header.stamp=stamp;
                 info_msg.header.frame_id="camera_link";
                 info_msg.width=640;
-                info_msg.height=400;
+                info_msg.height=360;
                 info_msg.k={345.20, 0.0, 320.54, 0.0, 383.51, 201.14, 0.0, 0.0, 1.0};
                 //k,r不要动。按普通的来
                 info_msg.r={1,0,0,0,1,0,0,0,1};//校正旋转矩阵
                 info_msg.p={345.20, 0.0, 320.54, 0.0, 0.0, 383.51, 201.14, 0.0, 0.0, 0.0, 1.0, 0.0};//投影矩阵
+                info_msg.distortion_model="plumb_bob";
+                info_msg.d={-0.039, 0.003, 0.000, 0.000, 0.000};//畸变系数
                 camera_info->publish(info_msg);
                 }
             loop_rate.sleep();

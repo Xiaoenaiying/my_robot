@@ -8,3 +8,6 @@ __pycache__/
 *.hbm
 *.pt
 *.lock
+bbot_robot_arm/description/meshes/
+robot_chassis/description/meshes/
+robot_chassis/maps/

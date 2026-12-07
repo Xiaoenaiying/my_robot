@@ -1,0 +1,21 @@
+# MoveIt uses this configuration for controller management
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - griep_controller
+    - arm_controller
+
+  griep_controller:
+    type: FollowJointTrajectory
+    joints:
+      - tool_motor_joint
+  arm_controller:
+    type: FollowJointTrajectory
+    joints:
+      - arm_link_0_joint
+      - arm_link_1_joint
+      - arm_link_2_joint
+      - arm_link_3_joint
+      - arm_link_4_joint

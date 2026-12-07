@@ -1,0 +1,9 @@
+# Default initial positions for generated_robot's ros2_control fake system
+
+initial_positions:
+  arm_link_0_joint: 0
+  arm_link_1_joint: 0
+  arm_link_2_joint: 0
+  arm_link_3_joint: 0
+  arm_link_4_joint: 0
+  tool_motor_joint: 0

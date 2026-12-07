@@ -1,0 +1,7 @@
+<library path="robot_arm">
+  <class name="robot_arm/ARM_interface"
+         type="ARM::ARM_interface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>6自由度机械臂串口硬件接口</description>
+  </class>
+</library>
