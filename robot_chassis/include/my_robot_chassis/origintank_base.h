@@ -72,6 +72,10 @@ private:
 
   std::mutex data_wait;
 
+  std::condition_variable write_;//写线程条件变量
+  bool wait_YN=false;//给条件变量加一下限制
+  std::mutex write_wait;
+
   int serialNum {-1};
   
   std::atomic_bool flag {false};//记录原子变量标志位，用于多线程
@@ -86,7 +90,6 @@ private:
     unsigned char imuRaw[34] = {0};//IMU所有数据包括加速度，四元数，角速度，温度等
     unsigned char ultrasonicRaw[6] = {0};//超声波数据
     std::atomic_bool recv_update_flag {false};
-    std::atomic_bool send_update_flag {false};
   } baseCommunication;
 
   struct ImuData

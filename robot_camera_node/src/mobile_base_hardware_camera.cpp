@@ -167,8 +167,8 @@ bool my_robot_camera::camera_formats_setting(const camera_config &Camera_config)
  * MAP_SHARED与驱动共享缓冲区
  */
 bool my_robot_camera::camera_init_buf(int camera_buffer_size){
-    v4l2_requestbuffers reqbuf;
-    v4l2_buffer buf;
+    v4l2_requestbuffers reqbuf{};
+    v4l2_buffer buf{};
     reqbuf.count=camera_buffer_size;
     reqbuf.type=V4L2_BUF_TYPE_VIDEO_CAPTURE;
     reqbuf.memory=V4L2_MEMORY_MMAP;//内核自动分配，映射到用户
@@ -223,7 +223,7 @@ cv::Mat my_robot_camera::camera_opencv_read(int Camera_width,int Camera_hight,in
         ::close(fd);
         return cv::Mat();
     }
-    v4l2_buffer buf;
+    v4l2_buffer buf{};
     buf.type=V4L2_BUF_TYPE_VIDEO_CAPTURE;
     buf.memory=V4L2_MEMORY_MMAP;
     if(0>ioctl(fd,VIDIOC_DQBUF,&buf)){

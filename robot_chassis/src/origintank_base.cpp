@@ -4,6 +4,8 @@
 #include <cstdio>
 #include <ctime>
 #include <iostream>
+#include <sys/poll.h>
+#include <condition_variable>
 
 namespace {auto logger=rclcpp::get_logger("origintank");}
 
@@ -235,8 +237,9 @@ void CCodbotBase::MecanumCallBack(double Vx,double Vy,double W)
   linear_y_speed = std::max(-linear_max_limit, std::min(linear_y_speed, linear_max_limit));
   angular_speed = std::max(-angular_max_limit, std::min(angular_speed, angular_max_limit));
 
-  while (baseCommunication.send_update_flag.load()) {
-  }
+{
+  std::unique_lock<std::mutex> car_write_wait(write_wait);
+  write_.wait(car_write_wait,[&]{return !wait_YN;});
 
   baseCommunication.writebuff[0] = 0xCD;
   baseCommunication.writebuff[1] = 0x0A;
@@ -272,7 +275,9 @@ void CCodbotBase::MecanumCallBack(double Vx,double Vy,double W)
   for (int i = 2; i < 12; i++) {
     baseCommunication.writebuff[12] ^= baseCommunication.writebuff[i];
   }
-  baseCommunication.send_update_flag.store(true);
+  wait_YN=true;
+}
+  write_.notify_one();//唤醒写线程让写线程去读
 }
 
 /*
@@ -283,10 +288,17 @@ void * CCodbotBase::MyReadThread(void * pt)
   auto * pt_read = static_cast<CCodbotBase *>(pt);
   unsigned char read_buff = 0;
   bool init_yaw_flag = false;
+  pollfd poll_fd={.fd=pt_read->serialNum,
+                .events=POLLIN};
   while (pt_read->flag.load()) {
     int nread = read(pt_read->serialNum, &read_buff, 1);
     if (nread <= 0) {
-      usleep(1000);
+      //poll检查是否有数据可读
+      poll(&poll_fd,1,1000);
+      if(poll_fd.revents&(POLLERR|POLLHUP)){
+        RCLCPP_WARN(logger,"当前设备被拔出");
+        break;
+      }
       continue;
     }
 
@@ -489,23 +501,32 @@ bool CCodbotBase::CheckRawData(unsigned char * raw_data, int data_num, int curre
 void * CCodbotBase::MyWriteThread(void * th)
 {
   auto * pt_write = static_cast<CCodbotBase *>(th);
+  unsigned char buff[13] = {0xcd, 0x0a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
   while(pt_write->flag.load()){
-    if (pt_write->baseCommunication.send_update_flag.load()) {
+    {
+      std::unique_lock<std::mutex> lk(pt_write->write_wait);
+      pt_write->write_.wait_for(lk,std::chrono::milliseconds(100),[&]{
+        return !pt_write->flag.load()||pt_write->wait_YN;});
+      if(!pt_write->wait_YN){
+        continue;
+      }
+      std::memcpy(buff,pt_write->baseCommunication.writebuff,13);
+      pt_write->wait_YN=false;
+    }
       if (pt_write->debug_num & 0x01) {
       std::cout << "\033[32m#1 ";
       for (int i = 0; i < 13; ++i) {
-        printf("%02x ", pt_write->baseCommunication.writebuff[i]);
+        printf("%02x ", buff[i]);
       }
         std::cout << "\033[0m" << std::endl;
       }
-      write(pt_write->serialNum, pt_write->baseCommunication.writebuff, 13);
-      pt_write->baseCommunication.send_update_flag.store(false);
-      usleep(10000);
-    }
-    else{
+      write(pt_write->serialNum,buff, 13);
+      pt_write->write_.notify_one();
       usleep(1000);
     }
-  }
+    {
+      usleep(1000);
+    }
   return nullptr;
 }
 
@@ -513,10 +534,8 @@ void * CCodbotBase::MyWriteThread(void * th)
   停止底盘所有线程
 */
 bool CCodbotBase::MystopThread(){
-  while(baseCommunication.send_update_flag.load()){
-    usleep(1000);
-  }
     flag.store(false);
+    write_.notify_all();
     pthread_join(th_base_read,nullptr);
     pthread_join(th_base_write,nullptr);
     close(serialNum);

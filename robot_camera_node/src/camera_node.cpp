@@ -119,22 +119,22 @@ int main(int argc,char** argv){
     if(!robot_camera.camera_stream_on()||!robot_depth.camera_stream_on())
         return -1;
     //创建RGB相机节点发布者
-    auto color_pub=node->create_publisher<sensor_msgs::msg::Image>("Image_raw",3);
+    auto color_pub=node->create_publisher<sensor_msgs::msg::Image>("Image_raw",rclcpp::SensorDataQoS());
     //创建深度相机节点发布者
-    auto depth_pub=node->create_publisher<sensor_msgs::msg::Image>("depth_raw",3);
+    auto depth_pub=node->create_publisher<sensor_msgs::msg::Image>("depth_raw",rclcpp::SensorDataQoS());
 
     //创建相机内参发布者
-    auto camera_info=node->create_publisher<sensor_msgs::msg::CameraInfo>("camera_info",3);
+    auto camera_info=node->create_publisher<sensor_msgs::msg::CameraInfo>("camera_info",rclcpp::SensorDataQoS());
 
     //RGB相机线程
     std::thread colcor_camera([&](){
-    rclcpp::Rate colcor_loop_rate(Camera_conifg.FPS);
     while(rclcpp::ok()){
         cv::Mat frame;
         frame=robot_camera.camera_opencv_read(Camera_conifg.camera_width,Camera_conifg.camera_hight,
             Camera_conifg.camera_formats,Camera_conifg.flip_mode);
         if(frame.empty()){
             RCLCPP_WARN_THROTTLE(node->get_logger(),*node->get_clock(),1000,"读取到空帧");
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
             continue;
         }
         //利用opencv将画面转成ROS2可以发送的格式
@@ -160,20 +160,18 @@ int main(int argc,char** argv){
             }
             rgb_dq.push_back(f);
         }
-            colcor_loop_rate.sleep();
         }
     });
 
     //深度相机线程
     std::thread depth_camera([&](){
-    rclcpp::Rate depth_loop_rate(depth_conifg.FPS);
     while(rclcpp::ok()){
     cv::Mat frame;
     frame=robot_depth.camera_opencv_read(depth_conifg.camera_width,depth_conifg.camera_hight,
             depth_conifg.camera_formats,depth_conifg.flip_mode);
         if(frame.empty()){
             RCLCPP_WARN_THROTTLE(node->get_logger(),*node->get_clock(),1000,"读取到空帧");
-            depth_loop_rate.sleep();
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
             continue;
         }
         frame=frame(cv::Rect(0,20,640,360)).clone();//裁剪
@@ -189,7 +187,6 @@ int main(int argc,char** argv){
             }
             depth_dq.push_back(f);
         }
-            depth_loop_rate.sleep();
         }
     });
 
