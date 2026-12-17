@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="bbot_robot">
+
+  <xacro:include filename="$(find robot_chassis)/description/origintank_base.xacro"/>
+  <xacro:include filename="$(find bbot_robot_arm)/description/robot.urdf.xacro"/>
+  <xacro:include filename="$(find bbot_arm_conifg)/config/generated_robot.ros2_control.xacro"/>
+  <xacro:generated_robot_ros2_control name="gazeboSystem" initial_positions_file="$(find bbot_arm_conifg)/config/initial_positions.yaml"/>
+  <link name="world"/>
+
+  <joint name="world_fixed" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.1197" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="arm_mout" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_base_link"/>
+    <origin xyz="0.070 0 0.0603" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo>
+    <xacro:if value="${use_sim}">
+      <hardware>
+        <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+        <parameters>$(find bbot_arm_conifg)/config/ros2_controllers.yaml</parameters>
+      </hardware>
+    </xacro:if>
+    <xacro:unless value="${use_sim}">
+      <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(find bbot_arm_conifg)/config/ros2_gazebo.yaml</parameters>
+        隐式阻尼解决仿真无摩擦
+      <gazebo reference="arm_link_0_joint">
+        <implicitSpringDamper>true</implicitSpringDamper>
+      </gazebo>
+      <gazebo reference="arm_link_1_joint">
+        <implicitSpringDamper>true</implicitSpringDamper>
+      </gazebo>
+      <gazebo reference="arm_link_2_joint">
+        <implicitSpringDamper>true</implicitSpringDamper>
+      </gazebo>
+      <gazebo reference="arm_link_3_joint">
+        <implicitSpringDamper>true</implicitSpringDamper>
+      </gazebo>
+      <gazebo reference="arm_link_4_joint">
+        <implicitSpringDamper>true</implicitSpringDamper>
+      </gazebo>
+      </plugin>
+    </xacro:unless>
+  </gazebo>
+</robot>

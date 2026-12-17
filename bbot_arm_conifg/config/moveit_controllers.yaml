@@ -9,10 +9,12 @@ moveit_simple_controller_manager:
 
   griep_controller:
     type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
     joints:
       - tool_motor_joint
   arm_controller:
     type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
     joints:
       - arm_link_0_joint
       - arm_link_1_joint

@@ -5,7 +5,7 @@
     <parent link="arm_base_link" />
     <child link="arm_link_0" />
     <axis xyz="0 0 1" />
-    <dynamics damping="0" friction="0" />
+    <dynamics damping="0.01" friction="0" />
     <limit lower="-1.57" upper="1.57" effort="10" velocity="5" />
   </joint>
   <joint name="arm_link_1_joint" type="revolute">
@@ -13,7 +13,7 @@
     <parent link="arm_link_0" />
     <child link="arm_link_1" />
     <axis xyz="0 0 1" />
-    <dynamics damping="0" friction="0" />
+    <dynamics damping="0.01" friction="0" />
     <limit lower="-0.90757121" upper="2.1816616" effort="10" velocity="5" />
   </joint>
   <joint name="arm_link_2_joint" type="revolute">
@@ -21,7 +21,7 @@
     <parent link="arm_link_1" />
     <child link="arm_link_2" />
     <axis xyz="0 0 1" />
-    <dynamics damping="0" friction="0" />
+    <dynamics damping="0.01" friction="0" />
     <limit lower="-0.087266463" upper="2.8797933" effort="10" velocity="5" />
   </joint>
   <joint name="arm_link_3_joint" type="revolute">
@@ -29,7 +29,7 @@
     <parent link="arm_link_2" />
     <child link="arm_link_3" />
     <axis xyz="0 0 1" />
-    <dynamics damping="0" friction="0" />
+    <dynamics damping="0.01" friction="0" />
     <limit lower="-0.52359878" upper="2.443461" effort="10" velocity="5" />
   </joint>
   <joint name="arm_link_4_joint" type="revolute">
@@ -37,7 +37,7 @@
     <parent link="arm_link_3" />
     <child link="arm_link_4" />
     <axis xyz="0 0 1" />
-    <dynamics damping="0" friction="0" />
+    <dynamics damping="0.01" friction="0" />
     <limit lower="-0.6981317" upper="1.7453293" effort="10" velocity="5" />
   </joint>
   
@@ -96,7 +96,7 @@
     <visual>
       <origin xyz="0.053381915 -0.0026721191 -0.051250196" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://bbot_robot_arm/description/package://bbot_robot_arm/description/meshes/part_030_solid_030.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://bbot_robot_arm/description/meshes/part_030_solid_030.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <visual>
@@ -2457,7 +2457,7 @@
       </geometry>
     </collision>
   <visual><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_222_solid_222.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_222_solid_222.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_228_solid_228.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_228_solid_228.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_203_solid_203.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524566142 -0.2479899202 -0.01475514459" rpy="0.5232557347 -1.562408223 -2.094036762" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_203_solid_203.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_226_solid_226.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_226_solid_226.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_227_solid_227.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_227_solid_227.stl" scale="0.001 0.001 0.001" /></geometry></collision><visual><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_204_solid_204.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="0.001524568188 -0.2479899251 -0.01475514448" rpy="0.5232557347 -1.562408222 -2.094036761" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_204_solid_204.stl" scale="0.001 0.001 0.001" /></geometry></collision></link>
-  <link name="tool_motor"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="1e-6" /><inertia ixx="1e-9" iyy="1e-9" izz="1e-9" ixy="0" ixz="0" iyz="0" /></inertial></link><link name="tool_link_0">
+  <link name="tool_motor"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-9" iyy="1e-9" izz="1e-9" ixy="0" ixz="0" iyz="0" /></inertial></link><link name="tool_link_0">
     <inertial>
       <origin xyz="0.0036820613 -0.0024578253 0.0010470795" rpy="0 0 0" />
       <mass value="0.0034769203" />
