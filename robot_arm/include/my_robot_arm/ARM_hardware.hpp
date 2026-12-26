@@ -56,5 +56,6 @@ private:
     ARM_hardware_config usart_conifg;
 	speed_t to_linux_baud(int Baud_rate);
 	bool flag;//标志位
+	std::vector <uint8_t> tx_last;
 };
 #endif //ARM_hardware_HPP

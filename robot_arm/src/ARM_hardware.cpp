@@ -65,8 +65,8 @@ bool ARM_hardware::ARM_open(
     if (tcflush(fd_, TCIOFLUSH) != 0) {
         perror("tcflush");
         return false;
-}
-
+    }
+    tx_last.assign(6,0);
     return true;
 }
 
@@ -120,7 +120,18 @@ bool ARM_hardware::ARM_write(uint16_t duty[6],uint16_t times){
         tx.push_back(static_cast<uint8_t>(duty[i]&0xFF));
         tx.push_back(static_cast<uint8_t>((duty[i]>>8)&0xFF));
     }
-    return ::write(fd_,tx.data(),tx.size())==static_cast<ssize_t>(tx.size());
+    //检查舵机脉冲是否和上一次一致
+    if(tx==tx_last){
+        return true;
+    }
+    bool tx_bool=::write(fd_,tx.data(),tx.size())==static_cast<ssize_t>(tx.size());
+    if(!tx_bool){
+        return false;
+    }
+    else{
+        tx_last=tx;
+        return true;
+    }
 }
 
 speed_t ARM_hardware::to_linux_baud(int Baud_rate){
@@ -143,7 +154,7 @@ speed_t ARM_hardware::to_linux_baud(int Baud_rate){
 
 bool ARM_hardware::read_request(){
     static auto last_time=std::chrono::steady_clock::time_point{};
-    if((std::chrono::steady_clock::now()-last_time)<std::chrono::milliseconds(60)){
+    if((std::chrono::steady_clock::now()-last_time)<std::chrono::milliseconds(200)){
         return true;
     }
     last_time=std::chrono::steady_clock::now();

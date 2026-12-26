@@ -33,6 +33,7 @@ namespace ARM{
         std::vector<double> state_pos_vel;
         uint16_t pulse[6];
         ARM_hardware_rx_packet temp_data;
+        bool Initalized;//用于判断是否进行运动控制
   };
 }
 
