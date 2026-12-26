@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$(realpath "$0")")"
+case ${1:-cube} in
+  cube) exec ros2 run gazebo_ros spawn_entity.py -entity foam_50mm -file "$PWD/foam_50mm.sdf" -x 0.26527 -y -0.00162 -z 0.025 ;;
+  check) exec gz sdf -k foam_50mm.sdf ;;
+  *) echo "用法：$0 [cube|check]" >&2; exit 2 ;;
+esac

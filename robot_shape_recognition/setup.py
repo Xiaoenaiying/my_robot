@@ -28,6 +28,7 @@ setup(
         'console_scripts': [
             # 这一行最关键：注册可执行命令
             'shape_recognizer_node = robot_shape_recognition.shape_recognizer_node:main',
+            'cube_localizer = robot_shape_recognition.cube_localizer:main',
         ],
     },
 )
