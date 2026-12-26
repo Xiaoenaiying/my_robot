@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="bbot_robot">
+
+  <xacro:include filename="$(find robot_chassis)/description/origintank_base.xacro"/>
+  <xacro:arg name="sim_gripper" default="false"/>
+  <xacro:include filename="$(find bbot_robot_arm)/description/robot.urdf.xacro"/>
+  <xacro:include filename="$(find bbot_arm_conifg)/config/generated_robot.ros2_control.xacro"/>
+  <xacro:include filename="$(find robot_camera_node)/description/gemini_2.urdf.xacro"/>
+  <xacro:generated_robot_ros2_control name="ARMSystem" 
+                initial_positions_file="$(find bbot_arm_conifg)/config/initial_positions.yaml"
+                hw_plugin="robot_arm/ARM_interface" device_name="ttyUSB0"
+                baud_rate="9600"/>
+
+  <joint name="arm_mout" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_base_link"/>
+    <origin xyz="0.070 0 0.0603" rpy="0 0 0"/>
+  </joint>
+
+</robot>

@@ -20,7 +20,7 @@ def generate_launch_description():
     move_group_file=os.path.join(get_package_share_directory('bbot_arm_conifg'),'launch','move_group.launch.py')
 
     #导入URDF
-    urdf_file=os.path.join(get_package_share_directory('bbot_robot_arm'),'description','robot.urdf.xacro')
+    urdf_file=os.path.join(get_package_share_directory('bbot_arm_conifg'),'description','real_arm.launch.xacro')
 
     #导入控制器yaml
     controller_yaml=os.path.join(get_package_share_directory('bbot_arm_conifg'),'config','ros2_controllers.yaml')
@@ -31,10 +31,17 @@ def generate_launch_description():
     move_group = IncludeLaunchDescription(PythonLaunchDescriptionSource(move_group_file))
         
 
+    robot_state_publisher=Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        output="both",
+        parameters=[{"robot_description":robot_description}],
+    )
+
     controller_config_node = Node(
         package="controller_manager",
         executable="ros2_control_node",
-        parameters=[{"robot_description": urdf_file},controller_yaml],
+        parameters=[{"robot_description": robot_description},controller_yaml],
         output="screen",
     )   
 
@@ -52,6 +59,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         move_group,
+        robot_state_publisher,
         controller_config_node,
         joint_state_node,
         arm_controller_node,

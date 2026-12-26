@@ -8,18 +8,19 @@
             <state_interface name="position"/>
         </joint>
     </xacro:macro>
-    <xacro:macro name="generated_robot_ros2_control" params="name initial_positions_file">
+    <xacro:macro name="generated_robot_ros2_control" params="name initial_positions_file"
+                hw_plugin="gazebo_ros2_control/GazeboSystem" device_name="ttyUSB0"
+                baud_rate="9600">
         <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
 
         <ros2_control name="${name}" type="system">
+                <plugin>${hw_plugin}</plugin>
             <hardware>
-                <!-- By default, set up controllers for simulation. This won't work on real hardware -->
-                <!-- <plugin>mock_components/GenericSystem</plugin>与RVIZ2相关 -->
-                <!-- <plugin>robot_arm/ARM_interface</plugin>
-                <param name="device_name">/ttyUSB0</param>
-                <param name="baud_rate">9600</param>
-                <param name="port"></param> -->
-                <plugin>gazebo_ros2_control/GazeboSystem</plugin>与gazebo仿真相关
+                <xacro:unless value="${hw_plugin}=='gazebo_ros2_control/GazeboSystem'">
+                    <param name="device_name">${device_name}</param>
+                    <param name="baud_rate">${baud_rate}</param>
+                    <param name="port"></param>
+                </xacro:unless>
             </hardware>
             <joint name="tool_motor_joint">
                 <command_interface name="position"/>
