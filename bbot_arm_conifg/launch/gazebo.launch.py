@@ -46,7 +46,10 @@ def generate_launch_description():
     #展开URDF文件内容
     robot_description = ParameterValue(Command(['xacro ', urdf_file]), value_type=str)
 
-    move_group = IncludeLaunchDescription(PythonLaunchDescriptionSource(move_group_file))
+    move_group = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(move_group_file),
+        launch_arguments={"sim_gripper": "true"}.items(),
+    )
         
     #controller_manager管理拉起（Gazebo内置了controller_manager,真实硬件再启用）
     controller_config_node = Node(

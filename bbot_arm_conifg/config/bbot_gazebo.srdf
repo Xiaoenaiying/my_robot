@@ -38,6 +38,13 @@
         <joint name="arm_link_3_joint" value="2.1802"/>
         <joint name="arm_link_4_joint" value="0"/>
     </group_state>
+    <group_state name="grasp_pose" group="arm">
+        <joint name="arm_link_0_joint" value="-0.01608"/>
+        <joint name="arm_link_1_joint" value="2.16"/>
+        <joint name="arm_link_2_joint" value="0.76567"/>
+        <joint name="arm_link_3_joint" value="-0.17510"/>
+        <joint name="arm_link_4_joint" value="0.49"/>
+    </group_state>
     <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
     <end_effector name="griep" parent_link="arm_link_4" group="griep"/>
     <!--PASSIVE JOINT: Purpose: this element is used to mark joints that are not actuated-->
@@ -136,4 +143,13 @@
     <disable_collisions link1="finger_tip_R" link2="tool_link_0" reason="Never"/>
     <disable_collisions link1="finger_tip_R" link2="tool_link_1" reason="Adjacent"/>
     <disable_collisions link1="tool_link_0" link2="tool_link_1" reason="Default"/>
+    <disable_collisions link1="camera_bracket_link" link2="camera_botter_screw_frame" reason="Adjacent"/>
+    <disable_collisions link1="camera_bracket_link" link2="camera_grasp_link" reason="Adjacent"/>
+    <disable_collisions link1="camera_standoff_link" link2="camera_bracket_link" reason="Adjacent"/>
+    <disable_collisions link1="camera_botter_screw_frame" link2="camera_grasp_link" reason="Adjacent"/>
+    <disable_collisions link1="camera_color_optical_frame" link2="camera_color_frame" reason="Adjacent"/>
+    <disable_collisions link1="camera_depth_frame" link2="camera_left_ir_frame" reason="Adjacent"/>
+    <disable_collisions link1="camera_left_ir_optical_frame" link2="camera_depth_frame" reason="Adjacent"/>
+    <disable_collisions link1="camera_left_ir_optical_frame" link2="camera_left_ir_frame" reason="Adjacent"/>
+    <disable_collisions link1="camera_right_ir_frame" link2="camera_right_ir_optical_frame" reason="Adjacent"/>
 </robot>
