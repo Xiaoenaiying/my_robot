@@ -63,13 +63,13 @@ local_costmap:
       width: 3
       height: 3
       resolution: 0.05
-      robot_radius: 0.26            # ????/2?0.25, ???
+      robot_radius: 0.26            # 机器人的避障范围
       plugins: ["obstacle_layer","range_layer", "inflation_layer"]
       obstacle_layer:
         plugin: "nav2_costmap_2d::ObstacleLayer"
         observation_sources: pointcloud
         pointcloud:
-          topic: /camera/depth/points   # ? ??????????, ??????? obstacle_layer
+          topic: /camera/depth/points   # 深度相机点云数据发布节点
           data_type: PointCloud2
           marking: true
           clearing: true
@@ -95,9 +95,17 @@ global_costmap:
       plugins: ["static_layer", "inflation_layer"]
       static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
-        map_topic: /map_inverted
-        map_subscribe_transient_local: true   # rtabmap ?? /map ? latched, ?????
+        map_topic: /map
+        map_subscribe_transient_local: true   # rtabmap
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
         inflation_radius: 0.30
+
+map_server:
+  ros__parameters:
+    use_sim_time: false
+    #绝对路径
+    yaml_filename: "turtlebot3_world.yaml"
+    topic_name: "map"
+    frame_id: "map"

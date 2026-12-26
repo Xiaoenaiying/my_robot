@@ -37,6 +37,10 @@ install(TARGETS robot_chassis
 )
 
 # ═══ 安装资源 ═══
+install(PROGRAMS
+    src/nav2_pose.py
+    DESTINATION lib/${PROJECT_NAME}
+)
 install(DIRECTORY launch/ DESTINATION share/${PROJECT_NAME}/launch)
 install(DIRECTORY config/ DESTINATION share/${PROJECT_NAME}/config)
 install(DIRECTORY description/ DESTINATION share/${PROJECT_NAME}/description)
