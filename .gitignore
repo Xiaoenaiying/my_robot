@@ -10,4 +10,7 @@ __pycache__/
 *.lock
 bbot_robot_arm/description/meshes/
 robot_chassis/description/meshes/
+robot_chassis/description/trimmed/
 robot_chassis/maps/
+robot_camera_node/description/meshes/
+core.219097

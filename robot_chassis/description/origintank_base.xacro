@@ -9,85 +9,73 @@
     <visual>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_001_solid_001.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_001_solid_001.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <visual>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_003_solid_003.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_003_solid_003.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <visual>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_002_solid_002.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_002_solid_002.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <visual>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_004_solid_004.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/trimmed/part_005_solid_005_z60mm.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <visual>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_005_solid_005.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_006_solid_006.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <visual>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_006_solid_006.stl" scale="0.001 0.001 0.001" />
-      </geometry>
-    </visual>
-    <visual>
-      <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_011_solid_011.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_011_solid_011.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <collision>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_001_solid_001.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_001_solid_001.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <collision>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_003_solid_003.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_003_solid_003.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <collision>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_002_solid_002.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_002_solid_002.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <collision>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_004_solid_004.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/trimmed/part_005_solid_005_z60mm.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <collision>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_005_solid_005.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_006_solid_006.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <collision>
       <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_006_solid_006.stl" scale="0.001 0.001 0.001" />
-      </geometry>
-    </collision>
-    <collision>
-      <origin xyz="0.015017822 -0.013285931 -1.1290153" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_011_solid_011.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_011_solid_011.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
   </link>
@@ -100,13 +88,13 @@
     <visual>
       <origin xyz="-0.10612595 -1.0703962 0.15928593" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_009_solid_009.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_009_solid_009.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <collision>
       <origin xyz="-0.10612595 -1.0703962 0.15928593" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_009_solid_009.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_009_solid_009.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
   </link>
@@ -119,13 +107,13 @@
     <visual>
       <origin xyz="0.13438171 -1.0703962 0.15928593" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_010_solid_010.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_010_solid_010.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <collision>
       <origin xyz="0.13438171 -1.0703962 0.15928593" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_010_solid_010.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_010_solid_010.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
   </link>
@@ -138,13 +126,13 @@
     <visual>
       <origin xyz="-0.10612595 -1.0703962 -0.13271407" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_007_solid_007.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_007_solid_007.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <collision>
       <origin xyz="-0.10612595 -1.0703962 -0.13271407" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_007_solid_007.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_007_solid_007.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
   </link>
@@ -157,13 +145,13 @@
     <visual>
       <origin xyz="0.13438171 -1.0703962 -0.13271407" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_008_solid_008.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_008_solid_008.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </visual>
     <collision>
       <origin xyz="0.13438171 -1.0703962 -0.13271407" rpy="-1.5707963 0 0" />
       <geometry>
-        <mesh filename="package://my_robot_chassis/description/meshes/part_008_solid_008.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://robot_chassis/description/meshes/part_008_solid_008.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
   </link>
@@ -173,7 +161,7 @@
     <origin xyz="0.12114378 0.146 -0.058619107" rpy="1.5707963 0 0" />
     <parent link="base_link" />
     <child link="base_left_front_wheel_link" />
-    <axis xyz="0 0 1" />
+    <axis xyz="0 0 -1" />
     <dynamics damping="0" friction="0" />
     <limit effort="10" velocity="5" />
   </joint>
@@ -181,7 +169,7 @@
     <origin xyz="-0.11936389 0.146 -0.058619107" rpy="1.5707963 0 0" />
     <parent link="base_link" />
     <child link="base_left_rear_wheel_link" />
-    <axis xyz="0 0 1" />
+    <axis xyz="0 0 -1" />
     <dynamics damping="0" friction="0" />
     <limit effort="10" velocity="5" />
   </joint>
@@ -189,7 +177,7 @@
     <origin xyz="0.12114378 -0.146 -0.058619107" rpy="1.5707963 0 0" />
     <parent link="base_link" />
     <child link="base_right_front_wheel_link" />
-    <axis xyz="0 0 1" />
+    <axis xyz="0 0 -1" />
     <dynamics damping="0" friction="0" />
     <limit effort="10" velocity="5" />
   </joint>
@@ -197,7 +185,7 @@
     <origin xyz="-0.11936389 -0.146 -0.058619107" rpy="1.5707963 0 0" />
     <parent link="base_link" />
     <child link="base_right_rear_wheel_link" />
-    <axis xyz="0 0 1" />
+    <axis xyz="0 0 -1" />
     <dynamics damping="0" friction="0" />
     <limit effort="10" velocity="5" />
   </joint>
@@ -220,5 +208,4 @@
     <parent link="base_link" />
     <child link="ultrasonic_link" />
   </joint>
-
 </robot>

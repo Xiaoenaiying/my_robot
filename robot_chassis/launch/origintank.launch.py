@@ -148,6 +148,7 @@ def generate_launch_description():
                     name='ekf_filter_node',
                     output='screen',
                     parameters=[os.path.join(pkg_dir, 'config/ekf.yaml'), {'use_sim_time': False}],
+                    remappings=[('/odometry/filtered','odom')]
                 )
 
     delayed_spawn_joint_state_broadcaster = RegisterEventHandler(
@@ -158,7 +159,7 @@ def generate_launch_description():
     )
 
     nodes = [
-        joint_state_publisher_node,
+        #joint_state_publisher_node,
         robot_state_publisher_node,
         rviz_node,
         control_node,
