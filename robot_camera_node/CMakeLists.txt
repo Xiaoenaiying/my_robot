@@ -48,4 +48,10 @@ install(TARGETS
   DESTINATION lib/${PROJECT_NAME}
 )
 
+# ========== 4. 原有的资源安装（保留） ==========
+install(
+  DIRECTORY description
+  DESTINATION share/${PROJECT_NAME}
+)
+
 ament_package()

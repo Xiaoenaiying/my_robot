@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<robot name="generated_robot">
+<robot name="generated_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="sim_gripper" default="false"/>
+  <xacro:property name="sim_grip" value="$(arg sim_gripper)"/>
   <joint name="arm_link_0_joint" type="revolute">
     <origin xyz="0.00025026299 0 0.026272396" rpy="3.1415927 0 0" />
     <parent link="arm_base_link" />
@@ -16,13 +18,14 @@
     <dynamics damping="0.01" friction="0" />
     <limit lower="-0.90757121" upper="2.1816616" effort="10" velocity="5" />
   </joint>
+  <!-- Real arm lower bounds use pulse 128 and the servo 4 / 3 calibration in ARM_interface.cpp. -->
   <joint name="arm_link_2_joint" type="revolute">
     <origin xyz="-0.062110681 -0.083416038 0.045800009" rpy="-3.1413318 0.00020005198 5.2180198e-08" />
     <parent link="arm_link_1" />
     <child link="arm_link_2" />
     <axis xyz="0 0 1" />
     <dynamics damping="0.01" friction="0" />
-    <limit lower="-0.087266463" upper="2.8797933" effort="10" velocity="5" />
+    <limit lower="${-0.087266463 if sim_grip else radians((128 - 164) / 4.462)}" upper="2.8797933" effort="10" velocity="5" />
   </joint>
   <joint name="arm_link_3_joint" type="revolute">
     <origin xyz="0.053785494 0.069464498 0.001566316" rpy="-0.00026083319 0.00020005199 0" />
@@ -30,7 +33,7 @@
     <child link="arm_link_3" />
     <axis xyz="0 0 1" />
     <dynamics damping="0.01" friction="0" />
-    <limit lower="-0.52359878" upper="2.443461" effort="10" velocity="5" />
+    <limit lower="${-0.52359878 if sim_grip else radians((128 - 316) / 3.800)}" upper="2.443461" effort="10" velocity="5" />
   </joint>
   <joint name="arm_link_4_joint" type="revolute">
     <origin xyz="0.064416342 -0.00041208596 0.022639626" rpy="3.1415927 1.5666048 -3.1343269" />
@@ -43,51 +46,94 @@
   
   
   <!-- 电机轴（用户实测 joint0：-15~45）。减速比 2.4:1，0.41666667 = 1/2.4；若实测减速比不同改 multiplier 即可 -->
-  <joint name="tool_motor_joint" type="revolute"><origin xyz="-0.009397113859 0.01173720864 0.02699999978" rpy="1.571308781 -1.570789 2.618713218" /><parent link="arm_link_4" /><child link="tool_motor" /><axis xyz="0 0 -1" /><dynamics damping="0" friction="0" /><limit lower="-0.26179939" upper="0.78539816" effort="10" velocity="5" /></joint>
-  <!-- 齿轮手指板（主动侧）。物理转角 = 电机/2.4，故限位为 -6.25~+18.75 -->
-  <joint name="tool_link_0_joint" type="revolute">
+  <!-- Simulation fits the inner pad gap to 22 mm at pulse 875 and 58 mm at 128.
+       Mount offsets are in the joint frames so Gazebo and URDF mimic use the same zero.
+       Both fingers counter-rotate their plates. Keep the hardware calibration unchanged. -->
+    <joint name="tool_motor_joint" type="revolute">
     <origin xyz="-0.009397113859 0.01173720864 0.02699999978" rpy="1.571308781 -1.570789 2.618713218" />
+    <parent link="arm_link_4" />
+    <child link="tool_motor" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="${-1.302484516 if sim_grip else -0.26179939}" upper="${0.934195791 if sim_grip else 0.78539816}" effort="10" velocity="5" />
+  </joint>
+
+  <!-- 齿轮手指板（主动侧）。物理转角 = 电机/2.4 -->
+  <joint name="tool_link_0_joint" type="revolute">
+    <origin xyz="-0.009397113859 0.01173720864 0.02699999978" rpy="${'1.57079634669 -1.38090158 2.61922565267' if sim_grip else '1.571308781 -1.570789 2.618713218'}" />
     <parent link="arm_link_4" />
     <child link="tool_link_0" />
     <axis xyz="0 0 -1" />
     <dynamics damping="0" friction="0" />
-    <limit lower="-0.10908308" upper="0.32724923" effort="10" velocity="5" />
+    <limit lower="${-0.542701886 if sim_grip else -0.10908308}" upper="${0.389248249 if sim_grip else 0.32724923}" effort="10" velocity="5" />
     <mimic joint="tool_motor_joint" multiplier="0.41666667" offset="0" /></joint>
   <joint name="finger_tip_L_joint" type="revolute">
-    <origin xyz="0.022271224 -0.018573976 -0.002750081" rpy="7.5813666e-10 4.357515e-10 0" />
+    <origin xyz="0.022271224 -0.018573976 -0.002750081" rpy="${'7.97757067412e-10 3.58098217745e-10 0.09973567' if sim_grip else '7.5813666e-10 4.357515e-10 0'}" />
     <parent link="tool_link_0" />
     <child link="finger_tip_L" />
     <axis xyz="0 0 1" />
     <dynamics damping="0" friction="0" />
-    <limit lower="-0.087266463" upper="0.34906585" effort="10" velocity="5" />
-    <mimic joint="tool_motor_joint" multiplier="0.41666667" offset="0.021816616" />
+    <limit lower="${-0.542701886 if sim_grip else -0.087266463}" upper="${0.389248249 if sim_grip else 0.34906585}" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="0.41666667" offset="${0 if sim_grip else 0.021816616}" />
   </joint>
   
   
-  <!-- 从动手指板，齿轮 1:1 反向啮合，物理限位 -18.75~+6.25 -->
+  <!-- 从动手指板，齿轮 1:1 反向啮合 -->
   <joint name="tool_link_1_joint" type="revolute">
-    <origin xyz="0.014993517 -0.0020163213 0.027" rpy="1.5713327 -1.570789 2.6186893" />
+    <origin xyz="0.014993517 -0.0020163213 0.027" rpy="${'-1.5707963389 -1.24008142359 -0.522366968938' if sim_grip else '1.5713327 -1.570789 2.6186893'}" />
     <parent link="arm_link_4" />
     <child link="tool_link_1" />
     <axis xyz="0 0 -1" />
     <dynamics damping="0" friction="0" />
-    <limit lower="-0.32724923" upper="0.10908308" effort="10" velocity="5" />
+    <limit lower="${-0.389248249 if sim_grip else -0.32724923}" upper="${0.542701886 if sim_grip else 0.10908308}" effort="10" velocity="5" />
   <mimic joint="tool_motor_joint" multiplier="-0.41666667" offset="0" /></joint>
   <joint name="finger_tip_R_joint" type="revolute">
-    <origin xyz="0.024034952 0.012864079 -3.0363353e-05" rpy="4.1563519e-10 -1.0138254e-10 0" />
+    <origin xyz="0.024034952 0.012864079 -3.0363353e-05" rpy="${'4.26520686905e-10 3.33337801806e-11 -0.31724402' if sim_grip else '4.1563519e-10 -1.0138254e-10 0'}" />
     <parent link="tool_link_1" />
     <child link="finger_tip_R" />
     <axis xyz="0 0 1" />
     <dynamics damping="0" friction="0" />
-    <limit lower="-0.34906585" upper="0.087266463" effort="10" velocity="5" />
-    <mimic joint="tool_motor_joint" multiplier="-0.41666667" offset="-0.021816616" />
+    <limit lower="${-0.389248249 if sim_grip else -0.34906585}" upper="${0.542701886 if sim_grip else 0.087266463}" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="-0.41666667" offset="${0 if sim_grip else -0.021816616}" />
   </joint>
   <joint name="tool_tcp_joint" type="fixed">
     <origin xyz="0.0004167659822 0.002919484223 0.095652136" rpy="0 0 0" />
     <parent link="arm_link_4" />
     <child link="tool_tcp" />
   </joint>
-<joint name="coupler_L1_joint" type="revolute"><origin xyz="-0.0007674680348 0.008788242959 0.04603155008" rpy="1.571308781 -1.570789 2.618713218" /><parent link="arm_link_4" /><child link="coupler_L1" /><axis xyz="0 0 1" /><limit lower="-0.34742815" upper="0.13783671" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="-0.42519662" offset="0.00652049" /></joint><joint name="coupler_L2_joint" type="revolute"><origin xyz="-0.005234155861 0.001015314822 0.04603546882" rpy="1.571308781 -1.570789 2.618713218" /><parent link="arm_link_4" /><child link="coupler_L2" /><axis xyz="0 0 1" /><limit lower="-0.34735148" upper="0.13780410" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="-0.42509227" offset="0.00651521" /></joint><joint name="coupler_R1_joint" type="revolute"><origin xyz="0.007977092303 0.003753917788 0.04603616247" rpy="1.5713327 -1.570789 2.6186893" /><parent link="arm_link_4" /><child link="coupler_R1" /><axis xyz="0 0 1" /><limit lower="-0.13247482" upper="0.31905779" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="0.39298470" offset="-0.00959167" /></joint><joint name="coupler_R2_joint" type="revolute"><origin xyz="0.003486836359 -0.00404592862 0.04603130385" rpy="1.5713327 -1.570789 2.6186893" /><parent link="arm_link_4" /><child link="coupler_R2" /><axis xyz="0 0 1" /><limit lower="-0.13246914" upper="0.31904602" effort="10" velocity="5" /><mimic joint="tool_motor_joint" multiplier="0.39296803" offset="-0.00959035" /></joint><link name="arm_base_link">
+  <joint name="coupler_L1_joint" type="revolute">
+    <origin xyz="-0.0007674680348 0.008788242959 0.04603155008" rpy="${'1.57079634497 -1.362759 2.61922565442' if sim_grip else '1.571308781 -1.570789 2.618713218'}" />
+    <parent link="arm_link_4" />
+    <child link="coupler_L1" />
+    <axis xyz="0 0 1" />
+    <limit lower="${-0.397216893 if sim_grip else -0.34742815}" upper="${0.553812014 if sim_grip else 0.13783671}" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="-0.42519662" offset="${0 if sim_grip else 0.00652049}" />
+  </joint>
+  <joint name="coupler_L2_joint" type="revolute">
+    <origin xyz="-0.005234155861 0.001015314822 0.04603546882" rpy="${'1.57079634498 -1.362789 2.61922565442' if sim_grip else '1.571308781 -1.570789 2.618713218'}" />
+    <parent link="arm_link_4" />
+    <child link="coupler_L2" />
+    <axis xyz="0 0 1" />
+    <limit lower="${-0.397119409 if sim_grip else -0.34735148}" upper="${0.5536761 if sim_grip else 0.13780410}" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="-0.42509227" offset="${0 if sim_grip else 0.00651521}" />
+  </joint>
+  <joint name="coupler_R1_joint" type="revolute">
+    <origin xyz="0.007977092303 0.003753917788 0.04603616247" rpy="${'-1.5707963387 -1.23435365359 -0.522366969148' if sim_grip else '1.5713327 -1.570789 2.6186893'}" />
+    <parent link="arm_link_4" />
+    <child link="coupler_R1" />
+    <axis xyz="0 0 1" />
+    <limit lower="${-0.511856487 if sim_grip else -0.13247482}" upper="${0.367124653 if sim_grip else 0.31905779}" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="0.39298470" offset="${0 if sim_grip else -0.00959167}" />
+  </joint>
+  <joint name="coupler_R2_joint" type="revolute">
+    <origin xyz="0.003486836359 -0.00404592862 0.04603130385" rpy="${'-1.5707963387 -1.23440365359 -0.522366969146' if sim_grip else '1.5713327 -1.570789 2.6186893'}" />
+    <parent link="arm_link_4" />
+    <child link="coupler_R2" />
+    <axis xyz="0 0 1" />
+    <limit lower="${-0.511834775 if sim_grip else -0.13246914}" upper="${0.36710908 if sim_grip else 0.31904602}" effort="10" velocity="5" />
+    <mimic joint="tool_motor_joint" multiplier="0.39296803" offset="${0 if sim_grip else -0.00959035}" />
+  </joint>
+<link name="arm_base_link">
     <inertial>
       <origin xyz="-0.0043700317 8.7149801e-07 0.0022098592" rpy="0 0 0" />
       <mass value="0.074426405" />
@@ -2644,12 +2690,21 @@
         <mesh filename="package://bbot_robot_arm/description/meshes/part_233_solid_233.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
-    <collision>
-      <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
-      <geometry>
-        <mesh filename="package://bbot_robot_arm/description/meshes/part_190_solid_190.stl" scale="0.001 0.001 0.001" />
-      </geometry>
-    </collision>
+    <!-- Align the simulated pad face with the closing axis. Keep the original visual. -->
+    <xacro:if value="${sim_grip}">
+      <collision>
+        <origin xyz="0.045533 0.010598 0" rpy="0 0 0.09015175"/>
+        <geometry><box size="0.019 0.0104 0.009"/></geometry>
+      </collision>
+    </xacro:if>
+    <xacro:unless value="${sim_grip}">
+      <collision>
+        <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
+        <geometry>
+          <mesh filename="package://bbot_robot_arm/description/meshes/part_190_solid_190.stl" scale="0.001 0.001 0.001" />
+        </geometry>
+      </collision>
+    </xacro:unless>
     <collision>
       <origin xyz="-0.064027388 0.15762524 -0.21689082" rpy="0.52238225 0.0083881046 0" />
       <geometry>
@@ -2778,12 +2833,21 @@
         <mesh filename="package://bbot_robot_arm/description/meshes/part_238_solid_238.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
-    <collision>
-      <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
-      <geometry>
-        <mesh filename="package://bbot_robot_arm/description/meshes/part_189_solid_189.stl" scale="0.001 0.001 0.001" />
-      </geometry>
-    </collision>
+    <!-- Align the simulated pad face with the closing axis. Keep the original visual. -->
+    <xacro:if value="${sim_grip}">
+      <collision>
+        <origin xyz="0.045435 -0.007091 -0.002971" rpy="0 0 -0.01347821"/>
+        <geometry><box size="0.019 0.0104 0.009"/></geometry>
+      </collision>
+    </xacro:if>
+    <xacro:unless value="${sim_grip}">
+      <collision>
+        <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
+        <geometry>
+          <mesh filename="package://bbot_robot_arm/description/meshes/part_189_solid_189.stl" scale="0.001 0.001 0.001" />
+        </geometry>
+      </collision>
+    </xacro:unless>
     <collision>
       <origin xyz="-0.065790911 0.098187189 -0.21986046" rpy="0.52238225 0.0083881053 0" />
       <geometry>
@@ -2833,5 +2897,53 @@
       </geometry>
     </collision>
   </link>
+
+  <link name="camera_bracket_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+          <mesh filename="package://robot_camera_node/description/meshes/bent_shape.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+          <mesh filename="package://robot_camera_node/description/meshes/bent_shape.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="camera_standoff_link">
+    <visual>
+      <origin xyz="-0.0015 -0.0015 0" rpy="0 0 0"/>
+      <geometry>
+          <mesh filename="package://robot_camera_node/description/meshes/camera_standoff.STL" scale="0.001 0.001 0.000575"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.0015 -0.0015 0" rpy="0 0 0"/>
+      <geometry>
+          <mesh filename="package://robot_camera_node/description/meshes/camera_standoff.STL" scale="0.001 0.001 0.000575"/>
+      </geometry>
+    </collision>
+  </link>
+
+    <joint name="camera_grasp_joint" type="fixed">
+    <parent link="arm_link_3"/>
+    <child link="camera_grasp_link"/>
+    <origin xyz="0.05000015 0.04301524 -0.00382157" rpy="-1.570796 0.10471981 -0.1570796"/>
+  </joint>
+
+  <joint name="camera_bracket_joint" type="fixed">
+    <parent link="arm_link_3"/>
+    <child link="camera_bracket_link"/>
+    <origin xyz="0.04608 0.00883 0.04752" rpy="0 3.141593 0"/>
+  </joint>
+
+   <joint name="camera_standoff_joint" type="fixed">
+    <parent link="arm_link_3"/>
+    <child link="camera_standoff_link"/>
+    <origin xyz="0.03608 0.01483 0.03502" rpy="0 0 0"/>
+  </joint>
+
   <link name="tool_tcp" />
   <link name="coupler_L1"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06078764873 0.1301009869 -0.2213908212" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_234_solid_234.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06078764873 0.1301009869 -0.2213908212" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_234_solid_234.stl" scale="0.001 0.001 0.001" /></geometry></collision></link><link name="coupler_L2"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06079156738 0.1300938308 -0.2124259085" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_235_solid_235.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06079156738 0.1300938308 -0.2124259085" rpy="0.52238225 0.0083881046 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_235_solid_235.stl" scale="0.001 0.001 0.001" /></geometry></collision></link><link name="coupler_R1"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06079218712 0.1200108092 -0.2213908222" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_236_solid_236.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06079218712 0.1200108092 -0.2213908222" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_236_solid_236.stl" scale="0.001 0.001 0.001" /></geometry></collision></link><link name="coupler_R2"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.005" /><inertia ixx="3e-8" iyy="3e-8" izz="3e-8" ixy="0" ixz="0" iyz="0" /></inertial><visual><origin xyz="-0.06078732846 0.1200106479 -0.2123908221" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_237_solid_237.stl" scale="0.001 0.001 0.001" /></geometry></visual><collision><origin xyz="-0.06078732846 0.1200106479 -0.2123908221" rpy="0.52238225 0.0083881052 0.0" /><geometry><mesh filename="package://bbot_robot_arm/description/meshes/part_237_solid_237.stl" scale="0.001 0.001 0.001" /></geometry></collision></link></robot>

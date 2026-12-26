@@ -450,7 +450,7 @@ void * CCodbotBase::MyReadThread(void * pt)
         uint16_t raw_distance =
           static_cast<uint16_t>((pt_read->baseCommunication.ultrasonicRaw[3] << 8) |
           pt_read->baseCommunication.ultrasonicRaw[4]);
-        pt_read->ultrasonic_range = raw_distance * 0.01; // 转换为米
+        pt_read->ultrasonic_range = raw_distance * 0.001; // 转换为米
       }
     }
   }

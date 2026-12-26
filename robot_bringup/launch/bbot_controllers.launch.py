@@ -11,7 +11,7 @@ from launch_ros.substitutions import FindPackageShare
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    package_name='my_robot_chassis'
+    package_name='robot_chassis'
 
     bbot=IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
@@ -34,36 +34,8 @@ def generate_launch_description():
         output='screen'
     )
 
-    joint_broad_spawner=Node(
-        package='controller_manager',
-        executable='spawner',
-        arguments=['joint_state']
-    )
-
-    mecanum_spawner=Node(
-        package='controller_manager',
-        executable='spawner',
-        arguments=['mecanum_drive_controller']
-    )
-
-    joint_wait_controll=RegisterEventHandler(
-        OnProcessExit(
-            target_action=spawn_entity,
-            on_exit=[joint_broad_spawner]
-        )
-    )
-
-    mecanum_wait_controll=RegisterEventHandler(
-        OnProcessExit(
-            target_action=joint_broad_spawner,
-            on_exit=[mecanum_spawner]
-        )
-    )
-
     return LaunchDescription([
         bbot,
         gazebo,
         spawn_entity,
-        joint_wait_controll,
-        mecanum_wait_controll
     ])

@@ -2,8 +2,10 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="bbot_robot">
 
   <xacro:include filename="$(find robot_chassis)/description/origintank_base.xacro"/>
+  <xacro:arg name="sim_gripper" default="true"/>
   <xacro:include filename="$(find bbot_robot_arm)/description/robot.urdf.xacro"/>
   <xacro:include filename="$(find bbot_arm_conifg)/config/generated_robot.ros2_control.xacro"/>
+  <xacro:include filename="$(find robot_camera_node)/description/gemini_2.urdf.xacro"/>
   <xacro:generated_robot_ros2_control name="gazeboSystem" initial_positions_file="$(find bbot_arm_conifg)/config/initial_positions.yaml"/>
   <link name="world"/>
 
@@ -20,32 +22,71 @@
   </joint>
 
   <gazebo>
-    <xacro:if value="${use_sim}">
-      <hardware>
-        <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
-        <parameters>$(find bbot_arm_conifg)/config/ros2_controllers.yaml</parameters>
-      </hardware>
-    </xacro:if>
-    <xacro:unless value="${use_sim}">
-      <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
       <parameters>$(find bbot_arm_conifg)/config/ros2_gazebo.yaml</parameters>
-        隐式阻尼解决仿真无摩擦
-      <gazebo reference="arm_link_0_joint">
-        <implicitSpringDamper>true</implicitSpringDamper>
+    </plugin>
+    <plugin filename="libbbot_grasp_plugin.so" name="bbot_grasp_plugin"/>
+  </gazebo>
+
+  <gazebo reference="camera_color_frame">
+  <sensor name="rgbd_camera" type="depth">
+    <always_on>true</always_on>
+    <update_rate>15</update_rate>
+    <visualize>true</visualize>
+
+    <camera>
+      <horizontal_fov>1.495073</horizontal_fov>
+      <image>
+        <width>640</width>
+        <height>360</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.05</near>
+        <far>5.0</far>
+      </clip>
+    </camera>
+
+    <plugin name="rgbd_controller"
+            filename="libgazebo_ros_camera.so">
+      <camera_name>camera</camera_name>
+      <min_depth>0.15</min_depth>
+      <max_depth>5.0</max_depth>
+      <frame_name>camera_color_optical_frame</frame_name>
+      <ros>
+        <remapping>camera/image_raw:=camera/color/image_raw</remapping>
+        <remapping>camera/camera_info:=camera/color/camera_info</remapping>
+        <remapping>camera/points:=camera/depth/points</remapping>
+      </ros>
+    </plugin>
+  </sensor>
+</gazebo>
+  <!-- Gazebo Classic applies these contact properties to the entire fingertip link. -->
+  <xacro:if value="${sim_grip}">
+    <xacro:macro name="finger_contact" params="link">
+      <gazebo reference="${link}">
+        <mu1>1.2</mu1>
+        <mu2>1.2</mu2>
+        <kp>5000</kp>
+        <kd>5</kd>
       </gazebo>
-      <gazebo reference="arm_link_1_joint">
-        <implicitSpringDamper>true</implicitSpringDamper>
-      </gazebo>
-      <gazebo reference="arm_link_2_joint">
-        <implicitSpringDamper>true</implicitSpringDamper>
-      </gazebo>
-      <gazebo reference="arm_link_3_joint">
-        <implicitSpringDamper>true</implicitSpringDamper>
-      </gazebo>
-      <gazebo reference="arm_link_4_joint">
-        <implicitSpringDamper>true</implicitSpringDamper>
-      </gazebo>
-      </plugin>
-    </xacro:unless>
+    </xacro:macro>
+    <xacro:finger_contact link="finger_tip_L"/>
+    <xacro:finger_contact link="finger_tip_R"/>
+  </xacro:if>
+  <gazebo reference="arm_link_0_joint">
+    <implicitSpringDamper>true</implicitSpringDamper>
+  </gazebo>
+  <gazebo reference="arm_link_1_joint">
+    <implicitSpringDamper>true</implicitSpringDamper>
+  </gazebo>
+  <gazebo reference="arm_link_2_joint">
+    <implicitSpringDamper>true</implicitSpringDamper>
+  </gazebo>
+  <gazebo reference="arm_link_3_joint">
+    <implicitSpringDamper>true</implicitSpringDamper>
+  </gazebo>
+  <gazebo reference="arm_link_4_joint">
+    <implicitSpringDamper>true</implicitSpringDamper>
   </gazebo>
 </robot>
