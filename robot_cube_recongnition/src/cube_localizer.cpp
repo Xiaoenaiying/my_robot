@@ -30,7 +30,7 @@ cube_localizer::cube_localizer::cube_localizer():Node("cube_localizer"),Buffer(t
     declare_parameter<double>("cube_length",0.05);
     cube_length=get_parameter("cube_length").as_double();
     //设置QOS参数
-    auto qos=rclcpp::SensorDataQoS().keep_last(15);
+    auto qos=rclcpp::SensorDataQoS().keep_last(5);
     auto dq=qos.get_rmw_qos_profile();
 
     //做多路时间同步
@@ -50,6 +50,8 @@ cube_localizer::cube_localizer::cube_localizer():Node("cube_localizer"),Buffer(t
     // policy.setMaxIntervalDuration(rclcpp::Duration::from_seconds(0.035));
     //接收图像
     sync_=std::make_shared<message_filters::Synchronizer<SyncPolicy>>(SyncPolicy(10),colcor_sub,depth_sub,info_sub);
+    //限制匹配时间差
+    sync_->setMaxIntervalDuration(rclcpp::Duration::from_seconds(0.05));
     //进缓存等待同步回调
     sync_->registerCallback(std::bind(&cube_localizer::callback,this,std::placeholders::_1,std::placeholders::_2,std::placeholders::_3));
 
@@ -64,8 +66,11 @@ cube_localizer::cube_localizer::cube_localizer():Node("cube_localizer"),Buffer(t
 void cube_localizer::cube_localizer::callback(sensor_msgs::msg::Image::ConstSharedPtr camera,
                         sensor_msgs::msg::Image::ConstSharedPtr depth,
                         sensor_msgs::msg::CameraInfo::ConstSharedPtr info){
+    RCLCPP_INFO_THROTTLE(this->get_logger(),*this->get_clock(),1000,
+        "SYNC delay=%.3fs",
+        (this->now()-rclcpp::Time(camera->header.stamp)).seconds());
     this->pending.emplace_back(camera,depth,info);
-    if(this->pending.size()>10){
+    if(this->pending.size()>3){
         this->pending.pop_front();
     }
 }
@@ -76,6 +81,10 @@ void cube_localizer::cube_localizer::processback(){
     }
     
     auto camera=std::get<0>(this->pending.front());
+    RCLCPP_INFO_THROTTLE(this->get_logger(),*this->get_clock(),1000,
+        "PROCESS delay=%.3fs,queue=%zu",
+        (this->now()-rclcpp::Time(camera->header.stamp)).seconds(),
+        this->pending.size());
     auto grasp_window_time=tf2_ros::fromMsg(camera->header.stamp);
 
     //检查TF是否就绪
@@ -111,7 +120,7 @@ void cube_localizer::cube_localizer::localize(sensor_msgs::msg::Image::ConstShar
     //掩膜保留对应色域的图形
     cv::Mat mask;
     // cv::inRange(hsv,cv::Scalar(12, 80, 50), cv::Scalar(42, 255, 255),mask);//纯色黄色
-    cv::inRange(hsv,cv::Scalar(128, 80, 50), cv::Scalar(160, 255, 255),mask);//纯色紫色
+    cv::inRange(hsv,cv::Scalar(115, 70, 50), cv::Scalar(145, 255, 255),mask);//纯色紫色
 
     //寻找拐点
     std::vector<std::vector<cv::Point>> counts;
