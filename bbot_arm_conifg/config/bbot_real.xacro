@@ -8,9 +8,8 @@
   <xacro:include filename="$(find robot_camera_node)/description/gemini_2.urdf.xacro"/>
   <xacro:generated_robot_ros2_control name="ARMSystem" 
                 initial_positions_file="$(find bbot_arm_conifg)/config/initial_positions.yaml"
-                hw_plugin="robot_arm/ARM_interface" device_name="ttyUSB0"
+                hw_plugin="robot_arm/ARM_interface" device_name="ttyUSB1"
                 baud_rate="9600"/>
-
   <joint name="arm_mout" type="fixed">
     <parent link="base_link"/>
     <child link="arm_base_link"/>

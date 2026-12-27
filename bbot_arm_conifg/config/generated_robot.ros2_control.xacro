@@ -8,15 +8,15 @@
             <state_interface name="position"/>
         </joint>
     </xacro:macro>
-    <xacro:macro name="generated_robot_ros2_control" params="name initial_positions_file"
-                hw_plugin="gazebo_ros2_control/GazeboSystem" device_name="ttyUSB0"
-                baud_rate="9600">
+    <xacro:macro name="generated_robot_ros2_control" params="name initial_positions_file
+                hw_plugin=gazebo_ros2_control/GazeboSystem device_name=ttyUSB0
+                baud_rate=9600">
         <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
 
         <ros2_control name="${name}" type="system">
-                <plugin>${hw_plugin}</plugin>
             <hardware>
-                <xacro:unless value="${hw_plugin}=='gazebo_ros2_control/GazeboSystem'">
+                    <plugin>${hw_plugin}</plugin>
+                <xacro:unless value="${hw_plugin=='gazebo_ros2_control/GazeboSystem'}">
                     <param name="device_name">${device_name}</param>
                     <param name="baud_rate">${baud_rate}</param>
                     <param name="port"></param>
@@ -58,16 +58,18 @@
                   <param name="initial_value">${initial_positions['arm_link_0_joint']}</param>
                 </state_interface>
             </joint>
-            <xacro:mimic_joint name="tool_link_0_joint" multiplier="0.41666667"/>
-            <xacro:mimic_joint name="tool_link_1_joint" multiplier="-0.41666667"/>
+            <xacro:if value="${hw_plugin=='gazebo_ros2_control/GazeboSystem'}">
+                <xacro:mimic_joint name="tool_link_0_joint" multiplier="0.41666667"/>
+                <xacro:mimic_joint name="tool_link_1_joint" multiplier="-0.41666667"/>
 
-            <xacro:mimic_joint name="finger_tip_L_joint" multiplier="0.41666667"/>
-            <xacro:mimic_joint name="finger_tip_R_joint" multiplier="-0.41666667"/>
+                <xacro:mimic_joint name="finger_tip_L_joint" multiplier="0.41666667"/>
+                <xacro:mimic_joint name="finger_tip_R_joint" multiplier="-0.41666667"/>
 
-            <xacro:mimic_joint name="coupler_L1_joint" multiplier="-0.42519662"/>
-            <xacro:mimic_joint name="coupler_L2_joint" multiplier="-0.42509227"/>
-            <xacro:mimic_joint name="coupler_R1_joint" multiplier="0.39298470"/>
-            <xacro:mimic_joint name="coupler_R2_joint" multiplier="0.39296803"/>
+                <xacro:mimic_joint name="coupler_L1_joint" multiplier="-0.42519662"/>
+                <xacro:mimic_joint name="coupler_L2_joint" multiplier="-0.42509227"/>
+                <xacro:mimic_joint name="coupler_R1_joint" multiplier="0.39298470"/>
+                <xacro:mimic_joint name="coupler_R2_joint" multiplier="0.39296803"/>
+            </xacro:if>
         </ros2_control>
     </xacro:macro>
 </robot>

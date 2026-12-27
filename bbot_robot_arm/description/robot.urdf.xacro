@@ -2927,10 +2927,10 @@
     </collision>
   </link>
 
-    <joint name="camera_grasp_joint" type="fixed">
+  <joint name="camera_grasp_joint" type="fixed">
     <parent link="arm_link_3"/>
     <child link="camera_grasp_link"/>
-    <origin xyz="0.05000015 0.04301524 -0.00382157" rpy="-1.570796 0.10471981 -0.1570796"/>
+    <origin xyz=".05089 0.04508 -0.00240" rpy="-1.57079633 0 0"/>
   </joint>
 
   <joint name="camera_bracket_joint" type="fixed">

@@ -48,7 +48,7 @@ def generate_launch_description():
 
     move_group = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(move_group_file),
-        launch_arguments={"sim_gripper": "true"}.items(),
+        launch_arguments={"model": LaunchConfiguration("model"), "sim_gripper": "true"}.items(),
     )
         
     #controller_manager管理拉起（Gazebo内置了controller_manager,真实硬件再启用）
