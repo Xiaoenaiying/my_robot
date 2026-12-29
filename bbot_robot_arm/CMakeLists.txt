@@ -9,11 +9,10 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(robot_msgs REQUIRED)
-# 用到 MoveGroupInterface 才需要下面这行，没用到就删掉
 find_package(moveit_ros_planning_interface REQUIRED)
-# 代码里用到 tf2::Quaternion / geometry_msgs::Pose 的话再加：
 find_package(tf2 REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 
 # ========== 2. 编译节点 ==========
 add_executable(moveit_pose src/moveit_pose.cpp)
@@ -41,6 +40,12 @@ install(
   DIRECTORY description
   DESTINATION share/${PROJECT_NAME}
 )
+
+# ⚠️ 以下 cube_localizer 相关代码是残留，已删除
+# ament_target_dependencies(cube_localizer
+#   robot_msgs
+#   rclcpp_action
+# )
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
