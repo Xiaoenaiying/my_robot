@@ -1,0 +1,6 @@
+---
+bool success
+string message
+---
+string stage
+geometry_msgs/PoseStamped object_pose
