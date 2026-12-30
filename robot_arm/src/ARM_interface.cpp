@@ -36,17 +36,29 @@ hardware_interface::CallbackReturn
 hardware_interface::CallbackReturn
     ARM::ARM_interface::on_activate(const rclcpp_lifecycle::State & previous_state){
         (void)previous_state;
-
+        last_valid_time=std::chrono::steady_clock::now();
         return hardware_interface::CallbackReturn::SUCCESS;
     }
 
 hardware_interface::return_type
     ARM::ARM_interface::read(const rclcpp::Time & time,const rclcpp::Duration & period){
         uint16_t duty;
+        //超时检查（实机启动测试时暂时关闭）
+        // if(std::chrono::steady_clock::now()-last_valid_time>std::chrono::seconds(3)){
+        //     return hardware_interface::return_type::ERROR;
+        // }
         if(!arm_hardware->read_request()){
             return hardware_interface::return_type::ERROR;
         }
         if(arm_hardware->ARM_read(temp_data)&&temp_data.Parsed_data.size()==18){
+            //丢弃偶发坏帧，只验证数据
+            for(int i=0;i<6;++i){
+                duty=static_cast<double>((temp_data.Parsed_data[i*3+1])|(temp_data.Parsed_data[i*3+2]<<8));
+                //对待偶发故障进行跳过
+                if(temp_data.Parsed_data[i*3]!=i+1||duty<duty_MIN||duty>duty_MAX){
+                    return hardware_interface::return_type::OK;
+                }
+            }
             for(int i=0;i<6;++i){
                 //判断id头对不对
                 if(temp_data.Parsed_data[i*3]!=i+1){
@@ -70,6 +82,7 @@ hardware_interface::return_type
                     pos_vel=state_pos_vel;
                     Initalized=true;
             }
+            last_valid_time=std::chrono::steady_clock::now();
         }
         return hardware_interface::return_type::OK;
 }

@@ -184,7 +184,7 @@ bool ARM_hardware::unpack(ARM_hardware_rx_packet &my_robot_rx_packet){
         else{
                 int length=my_robot_rx_packet.rx_packet[2];
                 std::size_t Reallength=static_cast<std::size_t>(2 + length);
-                if(length<2){
+                if(length!=20||my_robot_rx_packet.rx_packet[3]!=CMD_ANGLE_BACK_READING){
                     my_robot_rx_packet.rx_packet.erase(my_robot_rx_packet.rx_packet.begin());
                     continue;
                 }
@@ -192,6 +192,21 @@ bool ARM_hardware::unpack(ARM_hardware_rx_packet &my_robot_rx_packet){
                     break;
                 }
                 my_robot_rx_packet.cmd=static_cast<AppFunctionStatus>(my_robot_rx_packet.rx_packet[3]);
+
+                bool valid=true;
+
+                //ID检测是否完整
+                for(int i=0;i<6;++i){
+                    if(my_robot_rx_packet.rx_packet[4+i*3]!=i+1){
+                        valid=false;
+                        break;
+                    }
+                }
+                if(!valid){
+                    my_robot_rx_packet.rx_packet.erase(my_robot_rx_packet.rx_packet.begin());
+                    continue;
+                }
+
                 my_robot_rx_packet.Parsed_data.assign(my_robot_rx_packet.rx_packet.begin()+4,
                     my_robot_rx_packet.rx_packet.begin()+Reallength);
                 my_robot_rx_packet.rx_packet.erase(my_robot_rx_packet.rx_packet.begin(),
