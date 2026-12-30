@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot name="generated_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="sim_gripper" default="false"/>
+  <xacro:arg name="camera_mount_yaw" default="0.0"/>
   <xacro:property name="sim_grip" value="$(arg sim_gripper)"/>
   <joint name="arm_link_0_joint" type="revolute">
     <origin xyz="0.00025026299 0 0.026272396" rpy="3.1415927 0 0" />
@@ -2927,22 +2928,23 @@
     </collision>
   </link>
 
-  <joint name="camera_grasp_joint" type="fixed">
+  <!-- The standoff is the adjustment axis. The bracket and camera rotate together. -->
+  <joint name="camera_standoff_joint" type="fixed">
     <parent link="arm_link_3"/>
-    <child link="camera_grasp_link"/>
-    <origin xyz=".05089 0.04508 -0.00240" rpy="-1.57079633 0 0"/>
+    <child link="camera_standoff_link"/>
+    <origin xyz="0.03608 0.01483 0.03502" rpy="0 0 $(arg camera_mount_yaw)"/>
   </joint>
 
   <joint name="camera_bracket_joint" type="fixed">
-    <parent link="arm_link_3"/>
+    <parent link="camera_standoff_link"/>
     <child link="camera_bracket_link"/>
-    <origin xyz="0.04608 0.00883 0.04752" rpy="0 3.141593 0"/>
+    <origin xyz="0.01000 -0.00600 0.01250" rpy="0 3.14159265 0"/>
   </joint>
 
-   <joint name="camera_standoff_joint" type="fixed">
-    <parent link="arm_link_3"/>
-    <child link="camera_standoff_link"/>
-    <origin xyz="0.03608 0.01483 0.03502" rpy="0 0 0"/>
+  <joint name="camera_grasp_joint" type="fixed">
+    <parent link="camera_bracket_link"/>
+    <child link="camera_grasp_link"/>
+    <origin xyz="-0.00481 0.03625 0.04992" rpy="1.57079633 0 3.14159265"/>
   </joint>
 
   <link name="tool_tcp" />
